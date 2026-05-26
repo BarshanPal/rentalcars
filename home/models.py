@@ -17,13 +17,16 @@ class UserProfile(models.Model):
     password = models.CharField(max_length=128)
     role = models.CharField(max_length=20, choices=Role_choice.CHOICES)
     phone = models.CharField(max_length=20, unique=True)
-    email = models.EmailField()
+    email = models.EmailField(unique=True)
+
+    def __str__(self):
+      return self.user.username
     
 class Vehicle(BaseModel):
 
     owner = models.ForeignKey(
         UserProfile,
-        on_delete=models.CASCADE
+        on_delete=models.CASCADE,
     )
 
     title = models.CharField(max_length=100)
@@ -83,3 +86,4 @@ class VehicleImage(BaseModel):
     image = models.ImageField(
         upload_to='vehicle_images/'
     )
+

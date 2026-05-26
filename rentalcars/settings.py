@@ -31,6 +31,8 @@ INSTALLED_APPS = [
 
     # Your app
     'home',
+    'cars',
+    'booking',
 
     # Django REST Framework
     'rest_framework',
