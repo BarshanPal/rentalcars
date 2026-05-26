@@ -1,5 +1,5 @@
 from rest_framework import serializers
-from home.models import UserProfile
+from home.models import UserProfile, Vehicle
 from django.contrib.auth.models import User
 from rest_framework.authtoken.models import Token
 from django.contrib.auth import authenticate
@@ -54,3 +54,25 @@ class LoginSerializer(serializers.Serializer):
         if not user:
             raise serializers.ValidationError("Invalid credentials")
         return {"user": user}
+    
+
+
+class carserializer(serializers.ModelSerializer):
+    class Meta:
+        model = Vehicle
+        fields = '__all__'
+
+        def validate(self, data):
+            if data['hourly_rate'] < 0:
+                raise serializers.ValidationError("Hourly rate must be non-negative")
+            if data['daily_rate'] < 0:
+                raise serializers.ValidationError("Daily rate must be non-negative")
+            if data['weekly_rate'] < 0:
+                raise serializers.ValidationError("Weekly rate must be non-negative")
+            if data['location'] == "":
+                raise serializers.ValidationError("Location cannot be empty")
+            if data['pickup_location'] == "":
+                raise serializers.ValidationError("Pickup location cannot be empty")
+            if data['location'] == data['pickup_location']:
+                raise serializers.ValidationError("Location and pickup location cannot be the same")
+            return data
